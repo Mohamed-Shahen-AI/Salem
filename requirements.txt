@@ -1,6 +1,9 @@
-fastapi
-uvicorn
-google-genai
-python-dotenv
-pydantic
-slowapi
+fastapi==0.136.3
+uvicorn==0.48.0
+google-genai==2.7.0
+python-dotenv==1.2.2
+pydantic==2.13.4
+slowapi==0.1.9
+pip-audit==2.7.3
+bandit==1.7.9
+pre-commit==3.8.0

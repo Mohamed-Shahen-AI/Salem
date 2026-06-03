@@ -168,9 +168,18 @@ async def parse_command(text: str) -> dict:
         return result
 
     except json.JSONDecodeError:
-        logger.warning("Gemini returned non-JSON response: %r", response.text[:200])
+        logger.warning("Gemini returned non-JSON response")
         return {**_FALLBACK, "original_text": text}
 
     except Exception as e:
-        logger.error("Gemini API error (%s): %s", type(e).__name__, e)
-        raise HTTPException(status_code=503, detail=f"AI service error: {type(e).__name__}: {e}")
+        logger.error("Gemini API error (%s)", type(e).__name__)
+        raise HTTPException(status_code=503, detail="AI service temporarily unavailable")
+
+
+async def check_gemini_connectivity() -> bool:
+    try:
+        await client.aio.models.get(model=MODEL_NAME)
+        return True
+    except Exception as e:
+        logger.warning("Gemini connectivity check failed (%s)", type(e).__name__)
+        return False
